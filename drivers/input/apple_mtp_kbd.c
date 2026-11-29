@@ -393,8 +393,11 @@ static int apple_mtp_kbd_probe(struct udevice *dev)
 	 * J813's MTP firmware cold-boots correctly, but restarting it after
 	 * U-Boot's RTKit shutdown crashes while restoring its logging state.
 	 * Leave the helper and its FIFOs untouched so Linux owns the first boot.
+	 * The same holds for the T6030 (M3 Pro): on the 27.2 stub the MTP
+	 * cannot be restarted once U-Boot ran it, so leave it to the OS.
 	 */
-	if (of_machine_is_compatible("apple,j813"))
+	if (of_machine_is_compatible("apple,j813") ||
+	    of_machine_is_compatible("apple,t6030"))
 		return -ENODEV;
 
 	reg = dev_read_addr_name(dev, "data");
