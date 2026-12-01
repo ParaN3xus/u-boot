@@ -876,6 +876,8 @@ void efi_timer_check(void)
 			break;
 		case EFI_TIMER_PERIODIC:
 			evt->trigger_next += evt->trigger_time;
+			if (evt->trigger_next <= now)
+				evt->trigger_next = now + evt->trigger_time;
 			break;
 		default:
 			continue;
