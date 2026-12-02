@@ -473,10 +473,13 @@ static int apple_mtp_kbd_probe(struct udevice *dev)
 	 * started again once U-Boot shuts it down, so it is left to the OS
 	 * untouched. An MTP handed to the OS halted (J604, J715) is left alone
 	 * too, and Linux wakes the T6050 MTP from the state iBoot left it in.
+	 * Leave the T6020 MTP to the OS too, since its 27.2 stub firmware
+	 * crashes on restart if U-Boot starts and stops the helper.
 	 * J713 retains its running helper and replays discovery packets to
 	 * Linux at OS handoff.
 	 */
 	if (apple_mtp_kbd_t8142(dev) || apple_mtp_halted_for_os() ||
+	    of_machine_is_compatible("apple,t6020") ||
 	    of_machine_is_compatible("apple,t6050"))
 		return -ENODEV;
 	priv->j713 = of_machine_is_compatible("apple,j713") ||
